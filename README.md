@@ -14,7 +14,7 @@ Invalid inputs clear the results and show an error.
 | --- | --- |
 | Annual contract value (ACV) | TCV / Term |
 | RR | ACV * 0.25 |
-| Monthly spend | RR / 12 |
+| M (monthly spend) | RR / 12 |
 | Inv | RR * 0.20 |
 
 Calculations use unrounded ACV and RR; only displayed results are rounded to cents.
