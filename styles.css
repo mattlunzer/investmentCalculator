@@ -43,7 +43,6 @@ abbr { margin-left: 5px; font-size: .7rem; text-decoration: none; color: #b7d2c7
 .formula { font-size: .75rem; color: #b7d2c7; }
 .secondary-result { border-top: 1px solid #527369; padding: 20px 0; }
 .secondary-result dt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; }
-.secondary-result dt span { font-size: .75rem; color: #b7d2c7; }
 .secondary-result output { font-size: 1.65rem; font-weight: 600; letter-spacing: -.025em; }
 .investment output { color: #c9efb2; }
 .result-note { color: #b7d2c7; font-size: .75rem; margin: 5px 0 0; }
