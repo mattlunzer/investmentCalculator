@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Calculate annual contract value, RR, and Inv from your total contract value and term.">
+    <meta name="description" content="Calculate annual contract value, RR, monthly spend, and Inv from your total contract value and term.">
     <meta name="color-scheme" content="light">
     <title>Investment Calculator</title>
     <link rel="stylesheet" href="styles.css">
@@ -41,7 +41,7 @@
         </div>
         <div class="results" role="region" aria-labelledby="results-heading" aria-live="polite" aria-atomic="true">
           <div class="results-heading">
-            <h2 id="results-heading">Your annual breakdown</h2>
+            <h2 id="results-heading">Your contract breakdown</h2>
             <span class="badge">USD</span>
           </div>
           <dl>
@@ -54,16 +54,20 @@
               <dt>RR</dt>
               <dd><output id="rr" for="tcv term">&mdash;</output></dd>
             </div>
+            <div class="secondary-result">
+              <dt>Monthly spend</dt>
+              <dd><output id="monthly-spend" for="tcv term">&mdash;</output></dd>
+            </div>
             <div class="secondary-result investment">
               <dt>Inv</dt>
               <dd><output id="inv" for="tcv term">&mdash;</output></dd>
             </div>
           </dl>
-          <p class="result-note" id="result-note">Results are annual amounts, rounded to the nearest cent.</p>
+          <p class="result-note" id="result-note">Monthly spend is RR / 12. Other results are annual amounts. All amounts are rounded to the nearest cent.</p>
         </div>
       </section>
       <footer>Calculated in your browser. Your contract details are never sent to a server.</footer>
-      <noscript><p class="noscript">Enable JavaScript to use the calculator. Formulas: ACV = TCV / Term; RR = ACV &times; 0.25; Inv = RR &times; 0.20.</p></noscript>
+      <noscript><p class="noscript">Enable JavaScript to use the calculator. Formulas: ACV = TCV / Term; RR = ACV &times; 0.25; Monthly spend = RR / 12; Inv = RR &times; 0.20.</p></noscript>
     </main>
   </body>
 </html>

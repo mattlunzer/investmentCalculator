@@ -14,11 +14,14 @@ Invalid inputs clear the results and show an error.
 | --- | --- |
 | Annual contract value (ACV) | TCV / Term |
 | RR | ACV * 0.25 |
+| Monthly spend | RR / 12 |
 | Inv | RR * 0.20 |
 
 Calculations use unrounded ACV and RR; only displayed results are rounded to cents.
-For example, $100,000 over 5 years gives ACV $20,000, RR $5,000, and Inv $1,000.
-These are simple annual allocations, not compounded investment returns.
+For example, $100,000 over 5 years gives ACV $20,000, RR $5,000,
+monthly spend $416.67, and Inv $1,000.
+ACV, RR, and Inv are annual amounts; monthly spend divides unrounded RR by 12.
+These are simple allocations, not compounded investment returns.
 
 ## GitHub Pages deployment
 
@@ -41,8 +44,8 @@ deployment status. Subsequent pushes to `main` deploy automatically.
 
 ## Manual checks
 
-- $100,000 / 5 years: ACV $20,000.00; RR $5,000.00; Inv $1,000.00.
-- $100,000 / 3 years: ACV $33,333.33; RR $8,333.33; Inv $1,666.67.
-- $0 produces three $0.00 results; all five terms are available.
+- $100,000 / 5 years: ACV $20,000.00; RR $5,000.00; monthly spend $416.67; Inv $1,000.00.
+- $100,000 / 3 years: ACV $33,333.33; RR $8,333.33; monthly spend $694.44; Inv $1,666.67.
+- $0 produces four $0.00 results; all five terms are available.
 - Empty, negative, over-limit, or fractional-cent input shows an error and clears results.
 - Check keyboard navigation, the Calculate button, and a narrow mobile viewport.

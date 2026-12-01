@@ -5,7 +5,7 @@ const tcvInput = document.querySelector("#tcv");
 const termInput = document.querySelector("#term");
 const error = document.querySelector("#input-error");
 const note = document.querySelector("#result-note");
-const outputs = ["acv", "rr", "inv"].map((id) => document.getElementById(id));
+const outputs = ["acv", "rr", "monthly-spend", "inv"].map((id) => document.getElementById(id));
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
 function updateResults() {
@@ -28,10 +28,10 @@ function updateResults() {
 
   const acv = tcv / term;
   const rr = acv * 0.25;
-  const values = [acv, rr, rr * 0.20];
+  const values = [acv, rr, rr / 12, rr * 0.20];
   outputs.forEach((output, index) => { output.value = usd.format(values[index]); });
   error.textContent = "";
-  note.textContent = "Results are annual amounts, rounded to the nearest cent.";
+  note.textContent = "Monthly spend is RR / 12. Other results are annual amounts. All amounts are rounded to the nearest cent.";
 }
 
 form.addEventListener("input", updateResults);
