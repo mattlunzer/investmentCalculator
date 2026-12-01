@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Calculate annual contract value, RR, and investment from your total contract value and term.">
+    <meta name="color-scheme" content="light">
+    <title>Investment Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="calculator.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">CONTRACT PLANNING, SIMPLIFIED</p>
+        <h1>Investment calculator</h1>
+        <p class="intro">One contract. A clearer picture of your annual investment.</p>
+      </header>
+      <section class="calculator" aria-labelledby="details-heading">
+        <div class="inputs">
+          <h2 id="details-heading">Start with your contract</h2>
+          <p>Enter the total value and choose a term. Your results update automatically.</p>
+          <form id="calculator-form">
+            <label for="tcv">Total contract value <span>(TCV)</span></label>
+            <div class="currency-input">
+              <span aria-hidden="true">$</span>
+              <input id="tcv" name="tcv" type="number" inputmode="decimal" min="0" max="1000000000000" step="0.01" value="100000" required aria-describedby="tcv-hint input-error">
+            </div>
+            <p class="hint" id="tcv-hint">USD, up to $1 trillion. Use up to two decimal places.</p>
+            <label for="term">Contract term</label>
+            <select id="term" name="term" required aria-describedby="input-error">
+              <option value="1">1 year</option>
+              <option value="2">2 years</option>
+              <option value="3" selected>3 years</option>
+              <option value="4">4 years</option>
+              <option value="5">5 years</option>
+            </select>
+            <p class="error" id="input-error" aria-live="polite"></p>
+            <button type="submit">Calculate investment <span aria-hidden="true">&rarr;</span></button>
+          </form>
+        </div>
+        <div class="results" role="region" aria-labelledby="results-heading" aria-live="polite" aria-atomic="true">
+          <div class="results-heading">
+            <h2 id="results-heading">Your annual breakdown</h2>
+            <span class="badge">USD</span>
+          </div>
+          <dl>
+            <div class="primary-result">
+              <dt>Annual contract value <abbr title="Annual contract value">ACV</abbr></dt>
+              <dd><output id="acv" for="tcv term">&mdash;</output></dd>
+              <dd class="formula">Total contract value / term</dd>
+            </div>
+            <div class="secondary-result">
+              <dt>RR <span>25% of ACV</span></dt>
+              <dd><output id="rr" for="tcv term">&mdash;</output></dd>
+            </div>
+            <div class="secondary-result investment">
+              <dt>Investment <span>Inv &middot; 20% of ACV</span></dt>
+              <dd><output id="inv" for="tcv term">&mdash;</output></dd>
+            </div>
+          </dl>
+          <p class="result-note" id="result-note">Results are annual amounts, rounded to the nearest cent.</p>
+        </div>
+      </section>
+      <footer>Calculated in your browser. Your contract details are never sent to a server.</footer>
+      <noscript><p class="noscript">Enable JavaScript to use the calculator. Formulas: ACV = TCV / Term; RR = ACV &times; 0.25; Inv = ACV &times; 0.20.</p></noscript>
+    </main>
+  </body>
+</html>

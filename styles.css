@@ -1,0 +1,59 @@
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172f32;
+  background: #f3f6f5;
+  font-synthesis: none;
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; background: radial-gradient(ellipse at 90% 0%, #dcece4 0%, transparent 55%); min-height: 100vh; }
+main { max-width: 1060px; margin: auto; padding: 72px 28px 32px; }
+header { margin-bottom: 36px; }
+.eyebrow { color: #3e6c60; font-size: .75rem; font-weight: 750; letter-spacing: .14em; }
+h1 { margin: 10px 0; font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.045em; line-height: 1.15; }
+.intro { color: #536963; font-size: 1.1rem; }
+h2 { font-size: 1.15rem; margin: 0 0 12px; letter-spacing: -.02em; }
+.calculator { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid #d6e2dc; border-radius: 22px; background: white; box-shadow: 0 16px 55px #18382c0a; }
+.inputs, .results { padding: 36px; }
+.inputs > p { margin: 0 0 28px; color: #536963; font-size: .95rem; }
+label { display: block; font-size: .9rem; font-weight: 650; margin-bottom: 8px; }
+label span { color: #536963; font-weight: 400; }
+input, select, button { font: inherit; }
+input, select { width: 100%; color: #172f32; background: #fff; border: 1px solid #aebfb7; border-radius: 9px; min-height: 50px; padding: 11px 14px; }
+.currency-input { position: relative; }
+.currency-input > span { position: absolute; top: 11px; left: 15px; color: #536963; }
+.currency-input input { padding-left: 32px; font-size: 1.1rem; }
+.hint { font-size: .75rem; color: #536963; margin: 8px 0 25px; }
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid #c18a22; outline-offset: 3px; }
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #b12222; }
+.error { font-size: .85rem; color: #a32020; min-height: 1.5em; margin: 12px 0; }
+button { cursor: pointer; display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 13px 18px; border: 0; border-radius: 9px; background: #17604c; color: #fff; font-weight: 650; }
+button:hover { background: #104c3c; }
+button:active { background: #0c3b2e; }
+.results { background: #153f36; color: #fff; }
+.results-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.badge { font-size: .7rem; letter-spacing: .08em; padding: 4px 8px; border: 1px solid #70958a; border-radius: 5px; }
+dl { margin: 24px 0 0; }
+dt { font-size: .9rem; color: #daebe4; }
+dd { margin: 7px 0 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+abbr { margin-left: 5px; font-size: .7rem; text-decoration: none; color: #b7d2c7; }
+.primary-result { padding-bottom: 26px; }
+.primary-result output { font-size: clamp(1.7rem, 3.5vw, 2.5rem); font-weight: 650; letter-spacing: -.04em; }
+.formula { font-size: .75rem; color: #b7d2c7; }
+.secondary-result { border-top: 1px solid #527369; padding: 20px 0; }
+.secondary-result dt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; }
+.secondary-result dt span { font-size: .75rem; color: #b7d2c7; }
+.secondary-result output { font-size: 1.65rem; font-weight: 600; letter-spacing: -.025em; }
+.investment output { color: #c9efb2; }
+.result-note { color: #b7d2c7; font-size: .75rem; margin: 5px 0 0; }
+footer { color: #536963; text-align: center; font-size: .75rem; margin-top: 24px; }
+.noscript { padding: 20px; border: 1px solid #a32020; border-radius: 9px; }
+
+@media (max-width: 700px) {
+  main { padding: 36px 18px 24px; }
+  header { margin-bottom: 26px; }
+  .calculator { grid-template-columns: 1fr; }
+  .inputs, .results { padding: 26px 22px; }
+  .primary-result output { font-size: 2rem; }
+}
