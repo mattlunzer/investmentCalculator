@@ -21,13 +21,13 @@
           <h2 id="details-heading">Start with your contract</h2>
           <p>Enter the total value and choose a term. Your results update automatically.</p>
           <form id="calculator-form">
-            <label for="tcv">Total contract value <span>(TCV)</span></label>
+            <label for="tcv">TCV</label>
             <div class="currency-input">
               <span aria-hidden="true">$</span>
               <input id="tcv" name="tcv" type="text" inputmode="decimal" value="100,000" required aria-describedby="tcv-hint input-error">
             </div>
             <p class="hint" id="tcv-hint">USD, up to $1 trillion. Use up to two decimal places.</p>
-            <label for="term">Contract term</label>
+            <label for="term">Term</label>
             <select id="term" name="term" required aria-describedby="input-error">
               <option value="1">1 year</option>
               <option value="2">2 years</option>
@@ -46,9 +46,9 @@
           </div>
           <dl>
             <div class="primary-result">
-              <dt>Annual contract value <abbr title="Annual contract value">ACV</abbr></dt>
+              <dt>ACV</dt>
               <dd><output id="acv" for="tcv term">&mdash;</output></dd>
-              <dd class="formula">Total contract value / term</dd>
+              <dd class="formula">TCV / Term</dd>
             </div>
             <div class="secondary-result">
               <dt>RR</dt>
