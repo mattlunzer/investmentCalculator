@@ -27,7 +27,8 @@ function updateResults() {
   }
 
   const acv = tcv / term;
-  const values = [acv, acv * 0.25, acv * 0.20];
+  const rr = acv * 0.25;
+  const values = [acv, rr, rr * 0.20];
   outputs.forEach((output, index) => { output.value = usd.format(values[index]); });
   error.textContent = "";
   note.textContent = "Results are annual amounts, rounded to the nearest cent.";
