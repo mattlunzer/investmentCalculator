@@ -9,6 +9,9 @@ Open `index.html` in a modern browser. Enter a total contract value (TCV) in USD
 from $0 to $1 trillion, with up to two decimal places, and select a 1-5 year term.
 Results update immediately; the Calculate button also supports form submission.
 Invalid inputs clear the results and show an error.
+TCV displays thousands separators (for example, `100,000`). Commas are removed
+while editing and restored when you leave the field. Pasted comma-formatted
+amounts are also accepted.
 
 | Result | Formula |
 | --- | --- |
@@ -48,4 +51,6 @@ deployment status. Subsequent pushes to `main` deploy automatically.
 - $100,000 / 3 years: ACV $33,333.33; RR $8,333.33; monthly spend $694.44; I $1,666.67.
 - $0 produces four $0.00 results; all five terms are available.
 - Empty, negative, over-limit, or fractional-cent input shows an error and clears results.
+- Enter `1234567.50` and leave TCV: it displays `1,234,567.50` without changing results.
+- Pasting `100,000` works; incorrectly grouped values such as `10,00` show an error.
 - Check keyboard navigation, the Calculate button, and a narrow mobile viewport.

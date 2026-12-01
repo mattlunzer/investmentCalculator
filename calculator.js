@@ -9,11 +9,16 @@ const outputs = ["acv", "rr", "monthly-spend", "inv"].map((id) => document.getEl
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
 function updateResults() {
-  const tcv = tcvInput.valueAsNumber;
+  const rawTcv = tcvInput.value;
+  const tcv = Number(rawTcv.replaceAll(",", ""));
   const term = Number(termInput.value);
-  const validTcv = tcvInput.validity.valid && Number.isFinite(tcv);
+  const validTcv = /^(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{0,2})?|\.\d{1,2})$/.test(rawTcv)
+    && Number.isFinite(tcv) && tcv >= 0 && tcv <= 1000000000000;
   const validTerm = Number.isInteger(term) && term >= 1 && term <= 5;
 
+  tcvInput.setCustomValidity(validTcv
+    ? ""
+    : "Enter a value from $0 to $1 trillion, with no more than two decimal places.");
   tcvInput.setAttribute("aria-invalid", String(!validTcv));
   termInput.setAttribute("aria-invalid", String(!validTerm));
 
@@ -36,6 +41,21 @@ function updateResults() {
 
 form.addEventListener("input", updateResults);
 form.addEventListener("change", updateResults);
+tcvInput.addEventListener("focus", () => {
+  if (tcvInput.validity.valid) {
+    tcvInput.value = tcvInput.value.replaceAll(",", "");
+  }
+});
+tcvInput.addEventListener("blur", () => {
+  updateResults();
+  if (tcvInput.validity.valid) {
+    const decimalPlaces = tcvInput.value.split(".")[1]?.length ?? 0;
+    tcvInput.value = Number(tcvInput.value.replaceAll(",", "")).toLocaleString("en-US", {
+      minimumFractionDigits: decimalPlaces,
+      maximumFractionDigits: 2,
+    });
+  }
+});
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   updateResults();
